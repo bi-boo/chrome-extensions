@@ -1,0 +1,73 @@
+{
+  "manifest_version": 3,
+  "name": "视频快捷倍速",
+  "version": "3.1.1",
+  "description": "模块化架构的视频倍速控制扩展，支持B站、YouTube等多个网站，通过Z/X/C键控制视频倍速",
+  "icons": {
+    "16": "icons/icon_16x16.png",
+    "32": "icons/icon_32x32.png",
+    "48": "icons/icon_48x48.png",
+    "128": "icons/icon_128x128.png"
+  },
+
+  "permissions": ["activeTab"],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.bilibili.com/*",
+        "*://*.youtube.com/*",
+        "*://*.xiaohongshu.com/*",
+        "*://*.xhslink.com/*",
+        "*://*.x.com/*",
+        "*://*.twitter.com/*"
+      ],
+      "js": [
+        "js/core/video-controller.js",
+        "js/core/site-adapter.js",
+        "js/adapters/bilibili-adapter.js",
+        "js/adapters/youtube-adapter.js",
+        "js/adapters/xiaohongshu-adapter.js",
+        "js/adapters/twitter-adapter.js",
+        "js/core/video-control-manager.js",
+        "js/content.js"
+      ],
+      "css": ["css/content.css"],
+      "run_at": "document_start"
+    }
+  ],
+  "background": {
+    "service_worker": "js/background.js"
+  },
+  "commands": {
+    "toggle-speed": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Z",
+        "mac": "MacCtrl+Shift+Z",
+        "windows": "Ctrl+Shift+Z",
+        "chromeos": "Ctrl+Shift+Z",
+        "linux": "Ctrl+Shift+Z"
+      },
+      "description": "切换播放速度（正常/上次速度）"
+    },
+    "decrease-speed": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+X",
+        "mac": "MacCtrl+Shift+X",
+        "windows": "Ctrl+Shift+X",
+        "chromeos": "Ctrl+Shift+X",
+        "linux": "Ctrl+Shift+X"
+      },
+      "description": "减慢视频播放速度"
+    },
+    "increase-speed": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+U",
+        "mac": "MacCtrl+Shift+U",
+        "windows": "Ctrl+Shift+U",
+        "chromeos": "Ctrl+Shift+U",
+        "linux": "Ctrl+Shift+U"
+      },
+      "description": "加快视频播放速度"
+    }
+  }
+}

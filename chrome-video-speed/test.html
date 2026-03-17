@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>视频倍速控制扩展测试页面</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .video-container {
+            margin: 20px 0;
+            text-align: center;
+        }
+        video {
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+        }
+        .instructions {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .debug-info {
+            background: #e8f4f8;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1>视频倍速控制扩展测试页面</h1>
+    
+    <div class="instructions">
+        <h3>测试说明：</h3>
+        <ul>
+            <li><strong>Z键</strong>：切换播放速度（正常速度 ↔ 上次设置的速度）</li>
+            <li><strong>X键</strong>：减慢播放速度</li>
+            <li><strong>C键</strong>：加快播放速度</li>
+            <li><strong>Cmd+Z/X/C</strong>：扩展快捷键</li>
+        </ul>
+        <p><strong>注意</strong>：请确保焦点不在输入框中，否则快捷键会被禁用。</p>
+    </div>
+    
+    <div class="video-container">
+        <video controls>
+            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+            <source src="https://www.w3schools.com/html/mov_bbb.ogg" type="video/ogg">
+            您的浏览器不支持视频标签。
+        </video>
+    </div>
+    
+    <div class="debug-info">
+        <h3>调试信息：</h3>
+        <p>打开浏览器控制台查看扩展日志</p>
+        <p>在控制台中输入 <code>videoControlDebug()</code> 查看系统状态</p>
+        <button onclick="testExtension()">测试扩展功能</button>
+        <div id="test-results"></div>
+    </div>
+    
+    <div>
+        <h3>测试输入框（焦点处理测试）：</h3>
+        <input type="text" placeholder="在此输入时快捷键应被禁用" style="width: 300px; padding: 5px;">
+        <br><br>
+        <textarea placeholder="在此输入时快捷键也应被禁用" style="width: 300px; height: 60px; padding: 5px;"></textarea>
+    </div>
+    
+    <script>
+        function testExtension() {
+            const results = document.getElementById('test-results');
+            const video = document.querySelector('video');
+            
+            let info = '<h4>测试结果：</h4>';
+            info += `<p>视频元素: ${video ? '✅ 找到' : '❌ 未找到'}</p>`;
+            info += `<p>当前播放速度: ${video ? video.playbackRate + 'x' : 'N/A'}</p>`;
+            info += `<p>VideoController: ${typeof VideoController !== 'undefined' ? '✅ 已加载' : '❌ 未加载'}</p>`;
+            info += `<p>SiteAdapter: ${typeof SiteAdapter !== 'undefined' ? '✅ 已加载' : '❌ 未加载'}</p>`;
+            info += `<p>VideoControlManager: ${typeof VideoControlManager !== 'undefined' ? '✅ 已加载' : '❌ 未加载'}</p>`;
+            info += `<p>BilibiliAdapter: ${typeof BilibiliAdapter !== 'undefined' ? '✅ 已加载' : '❌ 未加载'}</p>`;
+            info += `<p>YouTubeAdapter: ${typeof YouTubeAdapter !== 'undefined' ? '✅ 已加载' : '❌ 未加载'}</p>`;
+            info += `<p>videoControlManager: ${typeof videoControlManager !== 'undefined' && videoControlManager ? '✅ 已初始化' : '❌ 未初始化'}</p>`;
+            
+            if (typeof videoControlDebug === 'function') {
+                info += '<p>调试函数: ✅ 可用</p>';
+                console.log('=== 扩展调试信息 ===');
+                videoControlDebug();
+            } else {
+                info += '<p>调试函数: ❌ 不可用</p>';
+            }
+            
+            results.innerHTML = info;
+        }
+        
+        // 页面加载完成后自动测试
+        window.addEventListener('load', () => {
+            setTimeout(testExtension, 2000);
+        });
+        
+        // 监听键盘事件，显示按键信息
+        document.addEventListener('keydown', (e) => {
+            console.log(`按键事件: ${e.code}, 修饰键: Ctrl=${e.ctrlKey}, Meta=${e.metaKey}, Alt=${e.altKey}, Shift=${e.shiftKey}`);
+        });
+    </script>
+</body>
+</html>

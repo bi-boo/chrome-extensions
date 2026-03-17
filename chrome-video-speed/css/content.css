@@ -1,0 +1,205 @@
+/**
+ * 视频倍速控制扩展样式
+ * 模块化设计，支持多网站适配
+ * @version 3.1.0
+ */
+
+/* 全局样式重置 */
+.video-speed-control-extension * {
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* 速度提示框基础样式 */
+.video-speed-tip {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 60px !important;
+  transform: translateX(-50%) !important;
+  background: rgba(0, 0, 0, 0.85) !important;
+  color: #fff !important;
+  padding: 12px 24px !important;
+  border-radius: 8px !important;
+  font-size: 16px !important;
+  line-height: 1.4 !important;
+  max-width: 220px !important;
+  min-width: 120px !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  z-index: 2147483647 !important;
+  opacity: 0 !important;
+  transition: opacity 0.3s ease !important;
+  pointer-events: none !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;
+  font-weight: 500 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+}
+
+/* 速度提示框显示状态 */
+.video-speed-tip.show {
+  opacity: 1 !important;
+}
+
+/* 速度提示框主题变体 */
+.video-speed-tip.theme-bilibili {
+  background: rgba(0, 174, 236, 0.9) !important;
+  border-color: rgba(0, 174, 236, 0.3) !important;
+}
+
+.video-speed-tip.theme-youtube {
+  background: rgba(255, 0, 0, 0.9) !important;
+  border-color: rgba(255, 0, 0, 0.3) !important;
+}
+
+.video-speed-tip.theme-generic {
+  background: rgba(108, 117, 125, 0.9) !important;
+  border-color: rgba(108, 117, 125, 0.3) !important;
+}
+
+/* 速度状态颜色 */
+.video-speed-tip.speed-slow {
+  color: #87CEEB !important; /* 慢速 - 浅蓝色 */
+}
+
+.video-speed-tip.speed-fast {
+  color: #FFB6C1 !important; /* 快速 - 浅粉色 */
+}
+
+.video-speed-tip.speed-normal {
+  color: #fff !important; /* 正常速度 - 白色 */
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .video-speed-tip {
+    font-size: 14px !important;
+    padding: 10px 20px !important;
+    max-width: 180px !important;
+    min-width: 100px !important;
+    bottom: 40px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .video-speed-tip {
+    font-size: 12px !important;
+    padding: 8px 16px !important;
+    max-width: 150px !important;
+    min-width: 80px !important;
+    bottom: 30px !important;
+  }
+}
+
+/* 高对比度模式支持 */
+@media (prefers-contrast: high) {
+  .video-speed-tip {
+    background: rgba(0, 0, 0, 0.95) !important;
+    border: 2px solid #fff !important;
+    color: #fff !important;
+  }
+}
+
+/* 减少动画模式支持 */
+@media (prefers-reduced-motion: reduce) {
+  .video-speed-tip {
+    transition: none !important;
+  }
+}
+
+/* 深色模式适配 */
+@media (prefers-color-scheme: dark) {
+  .video-speed-tip {
+    background: rgba(40, 40, 40, 0.9) !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+  }
+}
+
+/* 浅色模式适配 */
+@media (prefers-color-scheme: light) {
+  .video-speed-tip {
+    background: rgba(255, 255, 255, 0.9) !important;
+    color: #333 !important;
+    border-color: rgba(0, 0, 0, 0.1) !important;
+  }
+  
+  .video-speed-tip.speed-slow {
+    color: #0066CC !important;
+  }
+  
+  .video-speed-tip.speed-fast {
+    color: #CC0066 !important;
+  }
+  
+  .video-speed-tip.speed-normal {
+    color: #333 !important;
+  }
+}
+
+/* B站特定样式 */
+.bilibili-video-speed-control {
+  /* B站播放器特定的样式调整 */
+}
+
+.bilibili-video-speed-control .video-speed-tip {
+  /* B站提示框位置调整 */
+  bottom: 80px !important;
+}
+
+/* YouTube特定样式 */
+.youtube-video-speed-control {
+  /* YouTube播放器特定的样式调整 */
+}
+
+.youtube-video-speed-control .video-speed-tip {
+  /* YouTube提示框位置调整 */
+  bottom: 70px !important;
+}
+
+/* 通用网站样式 */
+.generic-video-speed-control {
+  /* 通用播放器样式 */
+}
+
+/* 调试模式样式 */
+.video-speed-debug {
+  position: fixed !important;
+  top: 10px !important;
+  right: 10px !important;
+  background: rgba(0, 0, 0, 0.8) !important;
+  color: #00ff00 !important;
+  padding: 10px !important;
+  border-radius: 4px !important;
+  font-family: monospace !important;
+  font-size: 12px !important;
+  z-index: 2147483647 !important;
+  max-width: 300px !important;
+  word-wrap: break-word !important;
+}
+
+/* 无障碍支持 */
+.video-speed-tip[aria-live="polite"] {
+  /* 屏幕阅读器支持 */
+}
+
+/* 动画效果 */
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: translateX(-50%) translateY(10px); }
+  20% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  80% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+}
+
+.video-speed-tip.animate {
+  animation: fadeInOut 2s ease-in-out !important;
+}
+
+/* 防止与网站样式冲突 */
+.video-speed-control-extension {
+  all: initial !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;
+}
