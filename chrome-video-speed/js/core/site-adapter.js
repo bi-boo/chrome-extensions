@@ -102,7 +102,7 @@ class SiteAdapter {
    * @param {HTMLElement} tipElement - 提示元素
    */
   attachTipToPlayer(tipElement) {
-    if (tipElement.parentElement) return;
+    if (tipElement.parentElement && tipElement.isConnected) return;
     
     let player = this.findPlayerContainer();
     

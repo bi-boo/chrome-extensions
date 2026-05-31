@@ -134,22 +134,27 @@ class XiaohongshuAdapter extends SiteAdapter {
    * @param {HTMLElement} tipElement
    */
   attachTipToPlayer(tipElement) {
-    if (tipElement.parentElement) return;
-
     const container = this.findPlayerContainer();
-    if (container) {
-      try {
-        if (getComputedStyle(container).position === 'static') {
-          container.style.position = 'relative';
-        }
-        tipElement.style.zIndex = '2147483647';
-        container.appendChild(tipElement);
-        return;
-      } catch (e) {
-        // fall through to super
-      }
+    if (!container) {
+      super.attachTipToPlayer(tipElement);
+      return;
     }
-    super.attachTipToPlayer(tipElement);
+
+    if (tipElement.parentElement === container && tipElement.isConnected) return;
+
+    if (tipElement.parentElement) {
+      tipElement.parentElement.removeChild(tipElement);
+    }
+
+    try {
+      if (getComputedStyle(container).position === 'static') {
+        container.style.position = 'relative';
+      }
+      tipElement.style.zIndex = '2147483647';
+      container.appendChild(tipElement);
+    } catch (e) {
+      super.attachTipToPlayer(tipElement);
+    }
   }
 
   /**

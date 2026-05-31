@@ -92,11 +92,11 @@ class VideoController {
    * @param {string} text - 提示文本
    */
   showTip(text) {
-    if (!this.tip.parentElement) {
+    if (!this.tip.parentElement || !this.tip.isConnected) {
       this.attachTipToPlayer();
     }
     
-    if (!this.tip.parentElement) {
+    if (!this.tip.parentElement || !this.tip.isConnected) {
       document.body.appendChild(this.tip);
       this.tip.style.position = 'fixed';
       this.tip.style.top = '50%';
@@ -114,7 +114,7 @@ class VideoController {
     this.tip.style.color = color;
     this.tip.textContent = text;
     this.tip.style.opacity = '1';
-    this.tip.style.zIndex = '999999';
+    this.tip.style.zIndex = '2147483647';
     
     clearTimeout(this.tipTimer);
     this.tipTimer = setTimeout(() => {
